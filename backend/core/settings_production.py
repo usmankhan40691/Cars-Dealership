@@ -4,7 +4,12 @@ import dj_database_url
 
 DEBUG = False
 SECRET_KEY = config('SECRET_KEY')
-ALLOWED_HOSTS = config('ALLOWED_HOSTS').split(',')
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='').split(',')
+
+# Allow Render's internal health check host
+RENDER_EXTERNAL_HOSTNAME = config('RENDER_EXTERNAL_HOSTNAME', default=None)
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 # Railway provides DATABASE_URL automatically when PostgreSQL plugin is added
 DATABASE_URL = config('DATABASE_URL', default=None)
